@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Landing Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="fixed w-full bg-white shadow z-50">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+      <div class="flex items-center">
+        <img src="https://picsum.photos/40" alt="Logo" class="h-10 w-10 rounded-full mr-2">
+        <span class="font-bold text-xl text-blue-600">E-Shop</span>
+      </div>
+      <div class="hidden md:flex space-x-6">
+        <a href="#hero" class="hover:text-blue-600">Home</a>
+        <a href="#kategori" class="hover:text-blue-600">Kategori</a>
+        <a href="#diskon" class="hover:text-blue-600">Diskon</a>
+        <a href="#cta" class="hover:text-blue-600">Gabung</a>
+      </div>
+      <button id="nav-toggle" class="md:hidden focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="nav-menu" class="md:hidden px-4 pb-4 hidden flex-col space-y-2 bg-white">
+      <a href="#hero" class="hover:text-blue-600">Home</a>
+      <a href="#kategori" class="hover:text-blue-600">Kategori</a>
+      <a href="#diskon" class="hover:text-blue-600">Diskon</a>
+      <a href="#cta" class="hover:text-blue-600">Gabung</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="pt-24 pb-16 bg-gradient-to-r from-blue-500 to-blue-300 text-white">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center">
+      <div class="md:w-1/2 mb-8 md:mb-0">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Promo Spesial Bulan Ini!</h1>
+        <p class="mb-6 text-lg">Dapatkan produk unggulan dengan harga terbaik hanya di E-Shop. Belanja mudah, cepat, dan aman.</p>
+        <a href="#diskon" class="bg-white text-blue-600 px-6 py-2 rounded font-semibold shadow hover:bg-blue-100">Lihat Diskon</a>
+      </div>
+      <div class="md:w-1/2 flex justify-center">
+        <img src="https://picsum.photos/400/250?random=1" alt="Produk Unggulan" class="rounded-lg shadow-lg">
+      </div>
+    </div>
+  </section>
+
+  <!-- Kategori Section -->
+  <section id="kategori" class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Kategori Produk</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-blue-100 rounded-lg p-4 flex flex-col items-center">
+          <img src="https://picsum.photos/80?random=2" alt="Elektronik" class="mb-2 rounded-full">
+          <span class="font-semibold">Elektronik</span>
+        </div>
+        <div class="bg-blue-100 rounded-lg p-4 flex flex-col items-center">
+          <img src="https://picsum.photos/80?random=3" alt="Fashion" class="mb-2 rounded-full">
+          <span class="font-semibold">Fashion</span>
+        </div>
+        <div class="bg-blue-100 rounded-lg p-4 flex flex-col items-center">
+          <img src="https://picsum.photos/80?random=4" alt="Kesehatan" class="mb-2 rounded-full">
+          <span class="font-semibold">Kesehatan</span>
+        </div>
+        <div class="bg-blue-100 rounded-lg p-4 flex flex-col items-center">
+          <img src="https://picsum.photos/80?random=5" alt="Rumah Tangga" class="mb-2 rounded-full">
+          <span class="font-semibold">Rumah Tangga</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diskon Section -->
+  <section id="diskon" class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Produk Diskon</h2>
+      <div id="diskon-list" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Call To Action -->
+  <section id="cta" class="py-12 bg-blue-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h2 class="text-2xl font-bold mb-4">Gabung Sekarang & Dapatkan Promo Menarik!</h2>
+      <p class="mb-6">Daftar dan nikmati berbagai kemudahan serta penawaran eksklusif dari E-Shop.</p>
+      <a href="#" class="bg-white text-blue-600 px-6 py-2 rounded font-semibold shadow hover:bg-blue-100">Daftar Gratis</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-gray-200 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+      <div class="mb-4 md:mb-0">&copy; 2025 E-Shop. All rights reserved.</div>
+      <div class="flex space-x-4">
+        <a href="#" class="hover:text-white">Privacy Policy</a>
+        <a href="#" class="hover:text-white">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Function untuk menambahkan produk ke cart menggunakan local storage -->
+  <script>
+    function tambahKeCart(produk) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      // Cari apakah produk sudah ada di cart berdasarkan id_produk
+      const index = cart.findIndex(item => item.id_produk === produk.id_produk);
+      if (index !== -1) {
+        // Jika sudah ada, tambah kuantitas
+        cart[index].kuantitas += 1;
+      } else {
+        // Jika belum ada, tambahkan dengan kuantitas 1
+        cart.push({ ...produk, kuantitas: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+  </script>
+
+  <!-- Javascript untuk Produk -->
+   <script>
+    const diskonProduk = [
+      {
+        id_produk: 1,
+        nama_produk: "Smartwatch",
+        gambar_produk: "https://picsum.photos/200/150?random=6",
+        harga_asli: "Rp 1.000.000",
+        harga_diskon: "Rp 750.000"
+      },
+      {
+        id_produk: 2,
+        nama_produk: "Sneakers",
+        gambar_produk: "https://picsum.photos/200/150?random=7",
+        harga_asli: "Rp 800.000",
+        harga_diskon: "Rp 550.000"
+      },
+      {
+        id_produk: 3,
+        nama_produk: "Blender",
+        gambar_produk: "https://picsum.photos/200/150?random=8",
+        harga_asli: "Rp 500.000",
+        harga_diskon: "Rp 350.000"
+      }
+    ];
+
+    const diskonList = document.getElementById('diskon-list');
+    diskonProduk.forEach(produk => {
+      const el = document.createElement('div');
+      el.className = "bg-white rounded-lg shadow p-4 flex flex-col items-center";
+      el.innerHTML = `
+        <img src="${produk.gambar_produk}" alt="Produk Diskon" class="mb-4 rounded-lg">
+        <h3 class="font-semibold text-lg mb-2">${produk.nama_produk}</h3>
+        <p class="text-gray-500 mb-2 line-through">${produk.harga_asli}</p>
+        <p class="text-blue-600 font-bold text-xl mb-2">${produk.harga_diskon}</p>
+        <button class="tambah-keranjang bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Tambahkan ke Keranjang</button>
+      `;
+      const btn = el.querySelector('.tambah-keranjang');
+      btn.addEventListener('click', () => {
+        alert(`Produk: ${produk.nama_produk}\nHarga: ${produk.harga_diskon}`);
+        tambahKeCart(produk);
+      });
+      diskonList.appendChild(el);
+    });
+  </script>
+
+  <!-- Navbar Mobile Toggle Script -->
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    navToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

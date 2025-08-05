@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page E-Commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <header class="fixed w-full top-0 z-50 bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="text-xl font-bold">ShopKu</div>
+      <nav class="hidden md:flex gap-6">
+        <a href="#kategori" class="hover:text-blue-500">Kategori</a>
+        <a href="#diskon" class="hover:text-blue-500">Promo</a>
+        <a href="#cta" class="hover:text-blue-500">Gabung</a>
+      </nav>
+      <button id="menu-btn" class="md:hidden focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden px-4 pb-4 space-y-2">
+      <a href="#kategori" class="block hover:text-blue-500">Kategori</a>
+      <a href="#diskon" class="block hover:text-blue-500">Promo</a>
+      <a href="#cta" class="block hover:text-blue-500">Gabung</a>
+    </div>
+  </header>
+
+  <main class="pt-24">
+
+    <!-- Hero Section -->
+    <section class="bg-blue-50 py-16">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Belanja Hemat, Hidup Nikmat</h1>
+        <p class="text-gray-600 mb-6">Dapatkan promo terbaik hanya di ShopKu!</p>
+        <a href="#diskon" class="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700 transition">Lihat Promo</a>
+      </div>
+    </section>
+
+    <!-- Kategori Section -->
+    <section id="kategori" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-8">Kategori Produk</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div>
+            <img src="https://picsum.photos/200?random=1" class="rounded-lg mb-2" alt="Kategori">
+            <p class="font-medium">Elektronik</p>
+          </div>
+          <div>
+            <img src="https://picsum.photos/200?random=2" class="rounded-lg mb-2" alt="Kategori">
+            <p class="font-medium">Fashion</p>
+          </div>
+          <div>
+            <img src="https://picsum.photos/200?random=3" class="rounded-lg mb-2" alt="Kategori">
+            <p class="font-medium">Rumah Tangga</p>
+          </div>
+          <div>
+            <img src="https://picsum.photos/200?random=4" class="rounded-lg mb-2" alt="Kategori">
+            <p class="font-medium">Kesehatan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk Diskon Section -->
+    <section id="diskon" class="bg-gray-50 py-16">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-8">Promo Terbaru</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-4 rounded-lg shadow">
+            <img src="https://picsum.photos/300/200?random=5" class="mb-4 rounded" alt="Produk">
+            <h3 class="font-semibold mb-2">Produk A</h3>
+            <p class="text-red-500 font-bold">Rp 99.000</p>
+          </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <img src="https://picsum.photos/300/200?random=6" class="mb-4 rounded" alt="Produk">
+            <h3 class="font-semibold mb-2">Produk B</h3>
+            <p class="text-red-500 font-bold">Rp 149.000</p>
+          </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <img src="https://picsum.photos/300/200?random=7" class="mb-4 rounded" alt="Produk">
+            <h3 class="font-semibold mb-2">Produk C</h3>
+            <p class="text-red-500 font-bold">Rp 89.000</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section id="cta" class="py-16 bg-blue-600 text-white text-center">
+      <h2 class="text-3xl font-bold mb-4">Gabung Sekarang dan Nikmati Promonya!</h2>
+      <p class="mb-6">Diskon spesial hanya untuk kamu yang mendaftar hari ini.</p>
+      <a href="#" class="bg-white text-blue-600 font-semibold px-6 py-3 rounded hover:bg-gray-100 transition">Daftar Sekarang</a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-6 text-center">
+    <p>&copy; 2025 ShopKu. All rights reserved.</p>
+  </footer>
+
+  <!-- Script for Mobile Menu -->
+  <script>
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("mobile-menu");
+
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>
